@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hey Bhoomika ✨ | A Little Surprise</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (clean modern UI) & Playfair Display (warm editorial accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS & RESET
+       ========================================= */
+    :root {
+      --bg-deep: #090817;
+      --bg-mid: #100e26;
+      --glass-bg: rgba(255, 255, 255, 0.055);
+      --glass-bg-hover: rgba(255, 255, 255, 0.09);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8f7ff;
+      --text-muted: rgba(226, 224, 255, 0.72);
+      --accent-pink: #ff80b5;
+      --accent-violet: #a78bfa;
+      --accent-amber: #fbbf24;
+      --accent-cyan: #67e8f9;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --shadow-glow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #1a1540 0%, var(--bg-deep) 60%);
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.65;
+    }
+
+    /* =========================================
+       2. ANIMATED AURORA BACKGROUND & CANVAS
+       ========================================= */
+    .aurora-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.45;
+      will-change: transform;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 65vw;
+      height: 65vw;
+      max-width: 460px;
+      max-height: 460px;
+      background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+      top: -12%;
+      left: -15%;
+      animation-duration: 16s;
+    }
+
+    .orb-2 {
+      width: 70vw;
+      height: 70vw;
+      max-width: 500px;
+      max-height: 500px;
+      background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+      top: 32%;
+      right: -20%;
+      opacity: 0.32;
+      animation-duration: 21s;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 60vw;
+      height: 60vw;
+      max-width: 420px;
+      max-height: 420px;
+      background: radial-gradient(circle, #38bdf8 0%, transparent 70%);
+      bottom: -10%;
+      left: 10%;
+      opacity: 0.22;
+      animation-duration: 24s;
+      animation-delay: -10s;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(28px, -36px, 0) scale(1.08);
+      }
+      100% {
+        transform: translate3d(-24px, 28px, 0) scale(0.95);
+      }
+    }
+
+    /* Full-screen canvas for twinkling stars + interactive confetti */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* =========================================
+       3. LAYOUT & SHARED GLASSMORPHISM
+       ========================================= */
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-pink);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 6vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .section-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 55%, #6366f1 100%);
+      background-size: 200% 200%;
+      box-shadow: 0 12px 32px rgba(236, 72, 153, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-position 0.4s ease;
+    }
+
+    .btn-primary:hover {
+      background-position: 100% 50%;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(139, 92, 246, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.96);
+    }
+
+    /* =========================================
+       4. HERO SECTION
+       ========================================= */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 0 36px;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.65rem, 11vw, 4.4rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #ffd6e8 0%, #ff80b5 35%, #c4b5fd 70%, #67e8f9 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 6s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      to {
+        background-position: 220% center;
+      }
+    }
+
+    .sparkle-float {
+      display: inline-block;
+      animation: twinkleSpin 3s ease-in-out infinite;
+    }
+
+    @keyframes twinkleSpin {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.2) rotate(12deg); }
+    }
+
+    .hero-subtitle {
+      max-width: 440px;
+      font-size: clamp(1rem, 4vw, 1.12rem);
+      color: var(--text-muted);
+      margin-bottom: 34px;
+      opacity: 0;
+      transform: translateY(22px);
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+    }
+
+    .hero-cta-wrap {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.58s forwards;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      animation: bounceSoft 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bounceSoft {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 7px); }
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================
+       5. INTERACTIVE LETTER CARD
+       ========================================= */
+    .letter-card {
+      padding: 28px 24px;
+    }
+
+    .letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .letter-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, rgba(255, 128, 181, 0.25), rgba(167, 139, 250, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .letter-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+    }
+
+    .letter-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .letter-preview {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-body-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      opacity: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-body-collapse.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .letter-body-inner {
+      overflow: hidden;
+    }
+
+    .letter-content {
+      padding-top: 18px;
+      margin-top: 16px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.18);
+      font-size: 0.97rem;
+      color: rgba(248, 247, 255, 0.9);
+    }
+
+    .letter-content p {
+      margin-bottom: 14px;
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--accent-pink);
+    }
+
+    .letter-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 6px;
+    }
+
+    /* =========================================
+       6. "A FEW LITTLE THINGS" MOTION CARDS
+       ========================================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .motion-card {
+      padding: 24px 22px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(32px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.65s ease,
+                  border-color 0.3s ease,
+                  background 0.3s ease,
+                  box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .motion-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .motion-card:hover,
+    .motion-card.active-tilt {
+      background: var(--glass-bg-hover);
+      border-color: rgba(255, 128, 181, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), 0 0 28px rgba(167, 139, 250, 0.18);
+    }
+
+    .card-glow {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 128, 181, 0.25) 0%, transparent 70%);
+      top: -40px;
+      right: -40px;
+      pointer-events: none;
+      transition: transform 0.4s ease;
+    }
+
+    .motion-card:hover .card-glow {
+      transform: scale(1.35);
+    }
+
+    .card-emoji {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: gentleBob 4s ease-in-out infinite;
+    }
+
+    .motion-card:nth-child(2) .card-emoji { animation-delay: -1s; }
+    .motion-card:nth-child(3) .card-emoji { animation-delay: -2s; }
+    .motion-card:nth-child(4) .card-emoji { animation-delay: -3s; }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .card-heading {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* =========================================
+       6B. INSTAGRAM "MOMENTS & REELS" GALLERY
+       ========================================= */
+    .ig-helper {
+      font-size: 0.82rem;
+      color: rgba(226, 224, 255, 0.56);
+      margin-top: -18px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ig-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .ig-tab {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ig-tab:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: #ffffff;
+      border-color: rgba(255, 128, 181, 0.4);
+    }
+
+    .ig-tab.active {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.42), rgba(139, 92, 246, 0.42));
+      border-color: rgba(255, 128, 181, 0.65);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.25);
+    }
+
+    .ig-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .ig-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .ig-card {
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(28px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.65s ease,
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .ig-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .ig-card:hover {
+      border-color: rgba(167, 139, 250, 0.55);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), 0 0 28px rgba(236, 72, 153, 0.16);
+      transform: translateY(-4px);
+    }
+
+    .ig-card.hidden {
+      display: none;
+    }
+
+    .ig-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ig-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--accent-cyan);
+    }
+
+    .ig-pill.reel {
+      color: var(--accent-pink);
+      border-color: rgba(255, 128, 181, 0.3);
+      background: rgba(255, 128, 181, 0.12);
+    }
+
+    .ig-direct-link {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .ig-direct-link:hover {
+      color: #ffffff;
+    }
+
+    .ig-embed-frame {
+      width: 100%;
+      min-height: 210px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(9, 8, 23, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ig-embed-frame blockquote.instagram-media {
+      margin: 0 !important;
+      min-width: 100% !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      border: 0 !important;
+      border-radius: 14px !important;
+      box-shadow: none !important;
+      background: rgba(255, 255, 255, 0.03) !important;
+    }
+
+    .ig-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 36px 20px;
+      text-align: center;
+      text-decoration: none;
+      color: #ffffff;
+      width: 100%;
+      min-height: 210px;
+      background: radial-gradient(circle at 30% 20%, rgba(236, 72, 153, 0.14), rgba(99, 102, 241, 0.1) 55%, transparent 100%);
+      transition: background 0.25s ease;
+    }
+
+    .ig-fallback:hover {
+      background: radial-gradient(circle at 30% 20%, rgba(236, 72, 153, 0.24), rgba(99, 102, 241, 0.18) 55%, transparent 100%);
+    }
+
+    .ig-fallback-icon {
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+
+    .ig-fallback-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.85), rgba(139, 92, 246, 0.85));
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    /* =========================================
+       7. FINAL SURPRISE / GOOD VIBES SECTION
+       ========================================= */
+    .final-section {
+      text-align: center;
+      padding: 40px 24px 36px;
+    }
+
+    .final-section .section-title {
+      margin-bottom: 12px;
+    }
+
+    .compliment-box {
+      min-height: 52px;
+      margin: 22px auto 0;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: #ffe4f0;
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .compliment-box.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Floating Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 100px);
+      z-index: 50;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 16, 46, 0.92);
+      border: 1px solid rgba(255, 128, 181, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Scroll reveal utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background Layer -->
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Canvas for twinkling stars & confetti burst -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-wrapper">
+    <!-- =====================================
+         1. HERO SECTION
+         ===================================== -->
+    <section class="hero" id="top">
+      <div class="badge hero-eyebrow">
+        <span>✨</span> Specially made for you
+      </div>
+
+      <h1 class="hero-title">
+        Hey <span class="gradient-text">Bhoomika</span>
+        <span class="sparkle-float">✨</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Ek chhota sa digital surprise — just to say I'm really glad we became friends.
+      </p>
+
+      <div class="hero-cta-wrap">
+        <button class="btn-primary" id="open-surprise-btn" type="button">
+          <span>Open Surprise</span>
+          <span>↓</span>
+        </button>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <span>⌄</span>
+      </div>
+    </section>
+
+    <!-- =====================================
+         2. INTERACTIVE LETTER CARD
+         ===================================== -->
+    <section id="note-section" class="reveal">
+      <div class="badge">💌 A Little Note</div>
+      <h2 class="section-title">Just something I wanted to say</h2>
+      <p class="section-subtitle">
+        No special occasion needed — kabhi-kabhi achi vibes appreciate karni chahiye.
+      </p>
+
+      <div class="glass-card letter-card">
+        <div class="letter-header">
+          <div class="letter-meta">
+            <div class="letter-icon">🌙</div>
+            <div>
+              <div class="letter-title">To: Bhoomika</div>
+              <div class="letter-sub">From a glad new friend</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="letter-preview">
+          Tap the button below to unfold a short note.
+        </p>
+
+        <div class="letter-actions">
+          <button class="btn-ghost" id="toggle-letter-btn" type="button" aria-expanded="false">
+            <span id="toggle-letter-icon">💌</span>
+            <span id="toggle-letter-text">Read Note</span>
+          </button>
+        </div>
+
+        <div class="letter-body-collapse" id="letter-body">
+          <div class="letter-body-inner">
+            <div class="letter-content">
+              <p>Hey Bhoomika,</p>
+              <p>
+                Honestly, aajkal aise log kam milte hain jinse baat karke vibe ekdum
+                effortless aur genuine lage. Chahe random baatein hon ya chill conversations,
+                tumhare saath baat karna hamesha easy aur fun lagta hai.
+              </p>
+              <p>
+                So I thought, why not make something small and fun instead of just sending a
+                plain text? I'm genuinely glad ki humari dosti hui. Stay the exact same cool,
+                warm, and refreshing person you are!
+              </p>
+              <div class="letter-sign">— Always rooting for your good vibes ✨</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         3. "A FEW LITTLE THINGS" MOTION CARDS
+         ===================================== -->
+    <section id="things-section">
+      <div class="reveal">
+        <div class="badge">🫧 Good Vibes Only</div>
+        <h2 class="section-title">A Few Little Things</h2>
+        <p class="section-subtitle">
+          Jo cheezein is nayi dosti ko kaafi special banati hain (tap any card!).
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="motion-card" data-delay="0">
+          <div class="card-glow"></div>
+          <span class="card-emoji">☀️</span>
+          <h3 class="card-heading">Good Energy</h3>
+          <p class="card-text">
+            Positive, warm aur ekdum refreshing energy — mood automatically thoda better ho jata hai.
+          </p>
+        </article>
+
+        <article class="motion-card" data-delay="100">
+          <div class="card-glow"></div>
+          <span class="card-emoji">💬</span>
+          <h3 class="card-heading">Easy Conversations</h3>
+          <p class="card-text">
+            No awkwardness, no overthinking. Random topics se lekar deep chats tak sab naturally flow hota hai.
+          </p>
+        </article>
+
+        <article class="motion-card" data-delay="200">
+          <div class="card-glow"></div>
+          <span class="card-emoji">🎧</span>
+          <h3 class="card-heading">Great Vibe</h3>
+          <p class="card-text">
+            Simple, genuine aur chill — exactly the kind of friendship vibe everyone appreciates.
+          </p>
+        </article>
+
+        <article class="motion-card" data-delay="300">
+          <div class="card-glow"></div>
+          <span class="card-emoji">🚀</span>
+          <h3 class="card-heading">More Memories Ahead</h3>
+          <p class="card-text">
+            Ye toh bas shuruwat hai — aage aur bhi bohot saari laughs, stories aur achhe moments baaki hain.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================
+         3B. "MOMENTS & REELS" INSTAGRAM GALLERY
+         ===================================== -->
+    <section id="gallery-section">
+      <div class="reveal">
+        <div class="badge">📸 Moments &amp; Reels</div>
+        <h2 class="section-title">Moments &amp; Reels</h2>
+        <p class="section-subtitle">
+          Some favorite captures &amp; reels from Instagram ✨
+        </p>
+        <p class="ig-helper">
+          <span>ℹ️</span>
+          <span>If an embed takes a second to load, tap the card to view directly on Instagram.</span>
+        </p>
+
+        <div class="ig-tabs" role="tablist" aria-label="Filter Instagram gallery">
+          <button class="ig-tab active" type="button" data-filter="all" role="tab" aria-selected="true">
+            All
+          </button>
+          <button class="ig-tab" type="button" data-filter="post" role="tab" aria-selected="false">
+            Posts (4)
+          </button>
+          <button class="ig-tab" type="button" data-filter="reel" role="tab" aria-selected="false">
+            Reels (2)
+          </button>
+        </div>
+      </div>
+
+      <div class="ig-grid" id="ig-grid">
+        <!-- Post 1 -->
+        <article class="ig-card" data-type="post" data-delay="0">
+          <div class="ig-card-top">
+            <span class="ig-pill">📷 Post</span>
+            <a class="ig-direct-link" href="https://www.instagram.com/p/DhfpBNpmCMk/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+          </div>
+          <div class="ig-embed-frame">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/p/DhfpBNpmCMk/"
+              data-instgrm-version="14"
+            >
+              <a class="ig-fallback" href="https://www.instagram.com/p/DhfpBNpmCMk/" target="_blank" rel="noopener noreferrer">
+                <span class="ig-fallback-icon">📸</span>
+                <span class="ig-fallback-btn">Open Post on Instagram ↗</span>
+              </a>
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="ig-card" data-type="post" data-delay="80">
+          <div class="ig-card-top">
+            <span class="ig-pill">📷 Post</span>
+            <a class="ig-direct-link" href="https://www.instagram.com/p/Dg4YwapEcC3/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+          </div>
+          <div class="ig-embed-frame">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/p/Dg4YwapEcC3/"
+              data-instgrm-version="14"
+            >
+              <a class="ig-fallback" href="https://www.instagram.com/p/Dg4YwapEcC3/" target="_blank" rel="noopener noreferrer">
+                <span class="ig-fallback-icon">✨</span>
+                <span class="ig-fallback-btn">Open Post on Instagram ↗</span>
+              </a>
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="ig-card" data-type="post" data-delay="160">
+          <div class="ig-card-top">
+            <span class="ig-pill">📷 Post</span>
+            <a class="ig-direct-link" href="https://www.instagram.com/p/DgEtyXfRbte/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+          </div>
+          <div class="ig-embed-frame">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/p/DgEtyXfRbte/"
+              data-instgrm-version="14"
+            >
+              <a class="ig-fallback" href="https://www.instagram.com/p/DgEtyXfRbte/" target="_blank" rel="noopener noreferrer">
+                <span class="ig-fallback-icon">🌸</span>
+                <span class="ig-fallback-btn">Open Post on Instagram ↗</span>
+              </a>
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- Post 4 -->
+        <article class="ig-card" data-type="post" data-delay="240">
+          <div class="ig-card-top">
+            <span class="ig-pill">📷 Post</span>
+            <a class="ig-direct-link" href="https://www.instagram.com/p/Df4_gp4jAPq/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+          </div>
+          <div class="ig-embed-frame">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/p/Df4_gp4jAPq/"
+              data-instgrm-version="14"
+            >
+              <a class="ig-fallback" href="https://www.instagram.com/p/Df4_gp4jAPq/" target="_blank" rel="noopener noreferrer">
+                <span class="ig-fallback-icon">💫</span>
+                <span class="ig-fallback-btn">Open Post on Instagram ↗</span>
+              </a>
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- Reel 1 -->
+        <article class="ig-card" data-type="reel" data-delay="320">
+          <div class="ig-card-top">
+            <span class="ig-pill reel">🎬 Reel</span>
+            <a class="ig-direct-link" href="https://www.instagram.com/reel/Df9CStGRXkI/" target="_blank" rel="noopener noreferrer">Watch ↗</a>
+          </div>
+          <div class="ig-embed-frame">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/reel/Df9CStGRXkI/"
+              data-instgrm-version="14"
+            >
+              <a class="ig-fallback" href="https://www.instagram.com/reel/Df9CStGRXkI/" target="_blank" rel="noopener noreferrer">
+                <span class="ig-fallback-icon">🎬</span>
+                <span class="ig-fallback-btn">Watch Reel on Instagram ↗</span>
+              </a>
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- Reel 2 -->
+        <article class="ig-card" data-type="reel" data-delay="400">
+          <div class="ig-card-top">
+            <span class="ig-pill reel">🎬 Reel</span>
+            <a class="ig-direct-link" href="https://www.instagram.com/reel/DerxwTyzVKQ/" target="_blank" rel="noopener noreferrer">Watch ↗</a>
+          </div>
+          <div class="ig-embed-frame">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/reel/DerxwTyzVKQ/"
+              data-instgrm-version="14"
+            >
+              <a class="ig-fallback" href="https://www.instagram.com/reel/DerxwTyzVKQ/" target="_blank" rel="noopener noreferrer">
+                <span class="ig-fallback-icon">🎞️</span>
+                <span class="ig-fallback-btn">Watch Reel on Instagram ↗</span>
+              </a>
+            </blockquote>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================
+         4. FINAL INTERACTIVE SURPRISE SECTION
+         ===================================== -->
+    <section id="final-section" class="reveal">
+      <div class="glass-card final-section">
+        <div class="badge">🎉 One Last Thing</div>
+        <h2 class="section-title">Here's to many more laughs, chats &amp; good times!</h2>
+        <p class="section-subtitle" style="max-width: 460px; margin-left: auto; margin-right: auto;">
+          Jab bhi smile karne ka mann kare, bas neeche wala button tap kar dena.
+        </p>
+
+        <button class="btn-primary" id="vibes-btn" type="button">
+          <span>Tap for Good Vibes</span>
+          <span>🎉</span>
+        </button>
+
+        <div class="compliment-box" id="compliment-box" role="status" aria-live="polite">
+          Tap the button above for a little note ✨
+        </div>
+      </div>
+
+      <p class="footer-note">Made with good vibes for Bhoomika ✨</p>
+    </section>
+  </main>
+
+  <!-- Subtle Floating Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================
+         1. CANVAS: TWINKLING STARS & CONFETTI FX
+         ========================================= */
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let confetti = [];
+      const colors = ['#ff80b5', '#c084fc', '#67e8f9', '#fbbf24', '#ffffff', '#f472b6'];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initStars();
+      }
+
+      function initStars() {
+        const count = Math.min(70, Math.floor((width * height) / 14000));
+        stars = [];
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.6 + 0.4,
+            alpha: Math.random() * 0.65 + 0.2,
+            speed: Math.random() * 0.015 + 0.004,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function spawnConfettiBurst(originX, originY, amount) {
+        const x = typeof originX === 'number' ? originX : width / 2;
+        const y = typeof originY === 'number' ? originY : height * 0.45;
+        const total = amount || 55;
+
+        for (let i = 0; i < total; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 7 + 2.5;
+          const shapeRoll = Math.random();
+          confetti.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - Math.random() * 4.5,
+            size: Math.random() * 7 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            gravity: 0.14 + Math.random() * 0.08,
+            drag: 0.985,
+            rotation: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 10,
+            shape: shapeRoll < 0.35 ? 'circle' : shapeRoll < 0.7 ? 'rect' : 'spark'
+          });
+        }
+      }
+
+      function drawSpark(cx, cy, r, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const angle = (i * Math.PI) / 2;
+          ctx.lineTo(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r);
+          const inner = angle + Math.PI / 4;
+          ctx.lineTo(cx + Math.cos(inner) * (r * 0.32), cy + Math.sin(inner) * (r * 0.32));
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      let tick = 0;
+      function animate() {
+        tick += 1;
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw twinkling stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const twinkle = Math.sin(tick * s.speed + s.phase) * 0.35 + 0.65;
+          ctx.globalAlpha = s.alpha * twinkle;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw & update confetti particles
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const p = confetti[i];
+          p.vx *= p.drag;
+          p.vy *= p.drag;
+          p.vy += p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotSpeed;
+          p.alpha -= 0.011;
+
+          if (p.alpha <= 0 || p.y > height + 40) {
+            confetti.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+
+          if (p.shape === 'circle') {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.shape === 'spark') {
+            drawSpark(0, 0, p.size * 0.9, p.color);
+          } else {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size * 0.3, p.size, p.size * 0.6);
+          }
+
+          ctx.restore();
+        }
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', function () {
+        resizeCanvas();
+        animate();
+      });
+
+      /* =========================================
+         2. HERO "OPEN SURPRISE" CTA
+         ========================================= */
+      const openSurpriseBtn = document.getElementById('open-surprise-btn');
+      const noteSection = document.getElementById('note-section');
+
+      openSurpriseBtn.addEventListener('click', function () {
+      document.querySelectorAll('.reveal, .motion-card, .ig-card').forEach(function (el) {
+        revealObserver.observe(el);
+      });
+
+      /* =========================================
+         5B. INSTAGRAM GALLERY FILTER TABS
+         ========================================= */
+      const igTabs = document.querySelectorAll('.ig-tab');
+      const igCards = document.querySelectorAll('.ig-card');
+
+      function refreshInstagramEmbeds() {
+        try {
+          if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === 'function') {
+            window.instgrm.Embeds.process();
+          }
+        } catch (err) {
+          // Safely ignore if embed script is blocked or offline
+        }
+      }
+
+      igTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const filter = tab.getAttribute('data-filter');
+
+          igTabs.forEach(function (t) {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+
+          igCards.forEach(function (card) {
+            const type = card.getAttribute('data-type');
+            if (filter === 'all' || type === filter) {
+              card.classList.remove('hidden');
+              card.classList.add('visible');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          refreshInstagramEmbeds();
+        });
+      });
+
+      window.addEventListener('load', function () {
+        setTimeout(refreshInstagramEmbeds, 450);
+      });
+
+      /* =========================================
+         5. MOTION CARD SUBTLE TILT & TAP GLOW
+         ========================================= */
+      document.querySelectorAll('.motion-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform =
+            'perspective(700px) rotateY(' + x * 8 + 'deg) rotateX(' + -y * 8 + 'deg) translateY(-4px)';
+        });
+
+        card.addEventListener('mouseleave', function () {
+          card.style.transform = '';
+        });
+
+        card.addEventListener('click', function (e) {
+          card.classList.add('active-tilt');
+          spawnConfettiBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 18);
+          setTimeout(function () {
+            card.classList.remove('active-tilt');
+          }, 350);
+        });
+      });
+
+      /* =========================================
+         6. GOOD VIBES BUTTON & COMPLIMENT TOAST
+         ========================================= */
+      const vibesBtn = document.getElementById('vibes-btn');
+      const complimentBox = document.getElementById('compliment-box');
+      const toast = document.getElementById('toast');
+
+      const compliments = [
+        'Your vibe is genuinely refreshing! ✨',
+        'Talking to you is always fun! 😊',
+        'Keep shining, Bhoomika! 🌟',
+        'Really glad our paths crossed! 💫',
+        'You bring such effortless good energy! 🎉'
+      ];
+
+      let complimentIndex = 0;
+      let toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+
+      vibesBtn.addEventListener('click', function () {
+        const rect = vibesBtn.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+
+        // Multi-point celebratory burst
+        spawnConfettiBurst(originX, originY, 65);
+        setTimeout(function () {
+          spawnConfettiBurst(width * 0.25, height * 0.35, 32);
+          spawnConfettiBurst(width * 0.75, height * 0.35, 32);
+        }, 160);
+
+        const message = compliments[complimentIndex];
+        complimentIndex = (complimentIndex + 1) % compliments.length;
+
+        complimentBox.classList.remove('show');
+        setTimeout(function () {
+          complimentBox.textContent = message;
+          complimentBox.classList.add('show');
+        }, 100);
+
+        showToast(message);
+      });
+    })();
+  </script>
+  <!-- Official Instagram Embed Script -->
+  <script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
