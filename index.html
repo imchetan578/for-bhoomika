@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A little birthday surprise for Bhoomika Jain — 30 December." />
+  <title>Happy Birthday, Bhoomika ✨</title>
+
+  <!-- Google Fonts: Playfair Display (Headings), DM Sans (Body), Caveat (Scrapbook notes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+  <!-- Subtle Custom Cursor (Desktop Only) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Ambient Soft Background Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Controlled Confetti / Sparkle Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Optional Ambient Music Toggle (No Autoplay) -->
+  <button
+    class="music-toggle"
+    id="musicToggle"
+    type="button"
+    aria-label="Toggle optional soft music"
+    title="Optional soft melody"
+    hidden
+  >
+    <span class="music-icon" aria-hidden="true">♪</span>
+    <span class="music-label">Sound off</span>
+  </button>
+
+  <!-- =========================================================
+       SECTION 1: OPENING / ENVELOPE SCREEN
+       ========================================================= -->
+  <section class="intro-screen" id="introScreen" aria-label="Birthday envelope">
+    <div class="intro-content">
+      <p class="intro-eyebrow">30 December • A tiny surprise</p>
+      <h1 class="intro-title">Hey Bhoomika…</h1>
+      <p class="intro-subtitle">Someone left a little birthday surprise for you.</p>
+
+      <div class="envelope-stage">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open birthday envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter">
+            <span class="letter-stamp">30 • 12</span>
+            <p class="letter-preview">Happy Birthday,<br />Bhoomika ✨</p>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" aria-hidden="true">B</div>
+        </div>
+      </div>
+
+      <button class="btn-primary magnetic" id="openBtn" type="button">
+        <span>Open it ✨</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN WEBSITE EXPERIENCE
+       ========================================================= -->
+  <main class="main-experience" id="mainExperience" aria-hidden="true">
+    <!-- Minimal Floating Top Bar -->
+    <header class="top-nav">
+      <a href="#hero" class="nav-brand">Bhoomika’s Day</a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#story">The Story</a>
+        <a href="#vibe">Vibe Check</a>
+        <a href="#moments">Moments</a>
+        <a href="#note">Note</a>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         SECTION 2: BIRTHDAY HERO
+         ========================================================= -->
+    <section class="hero section" id="hero">
+      <div class="floating-elements" aria-hidden="true">
+        <span class="float-item f1">✦</span>
+        <span class="float-item f2">⋆</span>
+        <span class="float-item f3">♡</span>
+        <span class="float-item f4">✧</span>
+        <span class="float-item f5 balloon"></span>
+        <span class="float-item f6 balloon balloon-peach"></span>
+      </div>
+
+      <div class="container hero-inner">
+        <span class="pill-badge reveal">30 December • Edition</span>
+        <h1 class="hero-title reveal">
+          Happy Birthday,<br />
+          <span class="gradient-text">Bhoomika! 🎂</span>
+        </h1>
+        <p class="hero-subtitle reveal">
+          30 December deserves a little extra sparkle.
+        </p>
+        <p class="hero-message reveal">
+          Funny how people can live just a few steps away for years,<br class="desktop-br" />
+          and still somehow meet at exactly the right time.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a href="#story" class="btn-secondary magnetic">Scroll the little story ↓</a>
+        </div>
+      </div>
+
+      <a href="#story" class="scroll-indicator" aria-label="Scroll down">
+        <span class="scroll-mouse">
+          <span class="scroll-wheel"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: A LITTLE FUNNY STORY
+         ========================================================= -->
+    <section class="story section" id="story">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Plot Twist</span>
+          <h2 class="section-title">8–9 years…</h2>
+          <p class="section-desc">Approximately 300 meters apart. Somehow, zero introductions.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-line" aria-hidden="true"></div>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card glass-card">
+              <span class="timeline-tag">Chapter 01</span>
+              <h3>Same area.</h3>
+              <p>Living in the same neighborhood for nearly a decade without knowing each other existed.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card glass-card">
+              <span class="timeline-tag">Chapter 02</span>
+              <h3>Same roads.</h3>
+              <p>Probably crossed paths countless times while completely minding our own business.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card glass-card">
+              <span class="timeline-tag">Chapter 03</span>
+              <h3>And somehow… never really met.</h3>
+              <p>Clearly, the universe had terrible timing—or maybe it was just waiting for a better intro.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot dot-gold" aria-hidden="true"></span>
+            <div class="timeline-card glass-card highlight-card">
+              <span class="timeline-tag">Chapter 04</span>
+              <h3>Then one mutual friend happened.</h3>
+              <p>One casual introduction later, and suddenly the 300-meter radius actually made sense.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot dot-blush" aria-hidden="true"></span>
+            <div class="timeline-card glass-card">
+              <span class="timeline-tag">Now</span>
+              <h3>And here we are.</h3>
+              <p>Talking, laughing, and celebrating your birthday with a tiny corner of the internet made just for you.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: THE VIBE CHECK
+         ========================================================= -->
+    <section class="vibe section" id="vibe">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Quick Observation</span>
+          <h2 class="section-title">So… what did I discover?</h2>
+          <p class="section-desc">Totally scientific, completely unbiased notes so far.</p>
+        </div>
+
+        <div class="vibe-grid">
+          <div class="vibe-card glass-card tilt-card reveal">
+            <span class="vibe-emoji" aria-hidden="true">✨</span>
+            <h3>Good vibes</h3>
+            <p>Effortlessly brings a warm, easygoing energy into the room.</p>
+          </div>
+          <div class="vibe-card glass-card tilt-card reveal">
+            <span class="vibe-emoji" aria-hidden="true">☕</span>
+            <h3>Easy conversations</h3>
+            <p>The kind where random topics turn into unexpectedly fun chats.</p>
+          </div>
+          <div class="vibe-card glass-card tilt-card reveal">
+            <span class="vibe-emoji" aria-hidden="true">🌸</span>
+            <h3>Sweet energy</h3>
+            <p>Genuinely kind, grounded, and just really nice to talk to.</p>
+          </div>
+          <div class="vibe-card glass-card tilt-card reveal">
+            <span class="vibe-emoji" aria-hidden="true">💻</span>
+            <h3>Tech girl energy</h3>
+            <p>Rumour has it she’s surviving B.Tech and wrapping up the final stretch like a pro.</p>
+          </div>
+          <div class="vibe-card glass-card tilt-card reveal">
+            <span class="vibe-emoji" aria-hidden="true">😌</span>
+            <h3>Comfortable company</h3>
+            <p>No awkward energy—just relaxed, natural, good-company vibes.</p>
+          </div>
+          <div class="vibe-card glass-card tilt-card reveal">
+            <span class="vibe-emoji" aria-hidden="true">🎀</span>
+            <h3>Main-character moments</h3>
+            <p>Always manages to have those effortlessly put-together moments.</p>
+          </div>
+        </div>
+
+        <div class="vibe-meters glass-card reveal">
+          <div class="meter-row">
+            <div class="meter-info">
+              <span class="meter-label">First impression</span>
+              <span class="meter-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" data-width="100%"></div>
+            </div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-info">
+              <span class="meter-label">Overall vibe</span>
+              <span class="meter-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" data-width="100%"></div>
+            </div>
+          </div>
+          <p class="meter-footnote">*Strictly rating the friendship vibe. No refunds or recounts accepted.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: INSTAGRAM MOMENTS
+         ========================================================= -->
+    <section class="moments section" id="moments">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Instagram Archive</span>
+          <h2 class="section-title">Little moments worth keeping ✨</h2>
+          <p class="section-desc">A curated mini-feed of a few favorite posts and reels.</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="moments-tabs reveal" role="tablist" aria-label="Filter Instagram moments">
+          <button class="tab-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All (6)</button>
+          <button class="tab-btn" type="button" data-filter="post" role="tab" aria-selected="false">Posts (4)</button>
+          <button class="tab-btn" type="button" data-filter="reel" role="tab" aria-selected="false">Reels (2)</button>
+        </div>
+
+        <!-- Posts Grid -->
+        <div class="moments-grid" id="momentsGrid">
+          <!-- POST 1 -->
+          <article class="media-card post-card glass-card tilt-card reveal" data-type="post" data-local-src="assets/post-1.jpg">
+            <div class="media-embed-slot" data-permalink="https://www.instagram.com/p/DhfpBNpmCMk/">
+              <div class="media-fallback theme-blush">
+                <div class="fallback-top">
+                  <span class="ig-badge">Post 01</span>
+                  <span class="heart-pop" aria-hidden="true">♡</span>
+                </div>
+                <div class="fallback-center">
+                  <span class="fallback-icon" aria-hidden="true">✦</span>
+                  <p class="fallback-title">Photo Frame 01</p>
+                  <span class="fallback-sub">Instagram Carousel</span>
+                </div>
+              </div>
+            </div>
+            <div class="media-meta">
+              <div>
+                <h3>Caught in a good frame</h3>
+                <p>Instagram Post</p>
+              </div>
+              <a
+                href="https://www.instagram.com/p/DhfpBNpmCMk/?img_index=3&gwpx=MTVvYm9wb3Fpa3pl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-link-btn"
+              >
+                Open on Instagram ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- POST 2 -->
+          <article class="media-card post-card glass-card tilt-card reveal" data-type="post" data-local-src="assets/post-2.jpg">
+            <div class="media-embed-slot" data-permalink="https://www.instagram.com/p/Dg4YwapEcC3/">
+              <div class="media-fallback theme-lavender">
+                <div class="fallback-top">
+                  <span class="ig-badge">Post 02</span>
+                  <span class="heart-pop" aria-hidden="true">♡</span>
+                </div>
+                <div class="fallback-center">
+                  <span class="fallback-icon" aria-hidden="true">🌸</span>
+                  <p class="fallback-title">Photo Frame 02</p>
+                  <span class="fallback-sub">Instagram Post</span>
+                </div>
+              </div>
+            </div>
+            <div class="media-meta">
+              <div>
+                <h3>Soft &amp; effortless</h3>
+                <p>Instagram Post</p>
+              </div>
+              <a
+                href="https://www.instagram.com/p/Dg4YwapEcC3/?jplx=MWkybjRpZnIwZjdoaw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-link-btn"
+              >
+                Open on Instagram ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- POST 3 -->
+          <article class="media-card post-card glass-card tilt-card reveal" data-type="post" data-local-src="assets/post-3.jpg">
+            <div class="media-embed-slot" data-permalink="https://www.instagram.com/p/DgEtyXfRbte/">
+              <div class="media-fallback theme-peach">
+                <div class="fallback-top">
+                  <span class="ig-badge">Post 03</span>
+                  <span class="heart-pop" aria-hidden="true">♡</span>
+                </div>
+                <div class="fallback-center">
+                  <span class="fallback-icon" aria-hidden="true">✧</span>
+                  <p class="fallback-title">Photo Frame 03</p>
+                  <span class="fallback-sub">Instagram Post</span>
+                </div>
+              </div>
+            </div>
+            <div class="media-meta">
+              <div>
+                <h3>Just good energy</h3>
+                <p>Instagram Post</p>
+              </div>
+              <a
+                href="https://www.instagram.com/p/DgEtyXfRbte/?gwpx=OWYwbzI4cmZ5bmY1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-link-btn"
+              >
+                Open on Instagram ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- POST 4 -->
+          <article class="media-card post-card glass-card tilt-card reveal" data-type="post" data-local-src="assets/post-4.jpg">
+            <div class="media-embed-slot" data-permalink="https://www.instagram.com/p/Df4_gp4jAPq/">
+              <div class="media-fallback theme-cream">
+                <div class="fallback-top">
+                  <span class="ig-badge">Post 04</span>
+                  <span class="heart-pop" aria-hidden="true">♡</span>
+                </div>
+                <div class="fallback-center">
+                  <span class="fallback-icon" aria-hidden="true">🎀</span>
+                  <p class="fallback-title">Photo Frame 04</p>
+                  <span class="fallback-sub">Instagram Carousel</span>
+                </div>
+              </div>
+            </div>
+            <div class="media-meta">
+              <div>
+                <h3>Pretty little moment</h3>
+                <p>Instagram Post</p>
+              </div>
+              <a
+                href="https://www.instagram.com/p/Df4_gp4jAPq/?img_index=3&bqrl=MXM0cm5qcHpmaW13eA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-link-btn"
+              >
+                Open on Instagram ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- REEL 1 -->
+          <article class="media-card reel-card glass-card tilt-card reveal" data-type="reel" data-local-src="assets/reel-1.mp4">
+            <div class="media-embed-slot" data-permalink="https://www.instagram.com/reel/Df9CStGRXkI/">
+              <div class="media-fallback reel-fallback theme-reel-1">
+                <div class="fallback-top">
+                  <span class="ig-badge reel-badge">Reel 01</span>
+                  <span class="heart-pop" aria-hidden="true">♡</span>
+                </div>
+                <div class="fallback-center">
+                  <span class="play-circle" aria-hidden="true">▶</span>
+                  <p class="fallback-title">Reel Highlight 01</p>
+                  <span class="fallback-sub">Vertical Clip</span>
+                </div>
+              </div>
+            </div>
+            <div class="media-meta">
+              <div>
+                <h3>Main-character reel</h3>
+                <p>Instagram Reel</p>
+              </div>
+              <a
+                href="https://www.instagram.com/reel/Df9CStGRXkI/?hvrq=c3NucXhodXJxOHU5"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-link-btn"
+              >
+                Open on Instagram ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- REEL 2 -->
+          <article class="media-card reel-card glass-card tilt-card reveal" data-type="reel" data-local-src="assets/reel-2.mp4">
+            <div class="media-embed-slot" data-permalink="https://www.instagram.com/reel/DerxwTyzVKQ/">
+              <div class="media-fallback reel-fallback theme-reel-2">
+                <div class="fallback-top">
+                  <span class="ig-badge reel-badge">Reel 02</span>
+                  <span class="heart-pop" aria-hidden="true">♡</span>
+                </div>
+                <div class="fallback-center">
+                  <span class="play-circle" aria-hidden="true">▶</span>
+                  <p class="fallback-title">Reel Highlight 02</p>
+                  <span class="fallback-sub">Vertical Clip</span>
+                </div>
+              </div>
+            </div>
+            <div class="media-meta">
+              <div>
+                <h3>Caught in motion ✨</h3>
+                <p>Instagram Reel</p>
+              </div>
+              <a
+                href="https://www.instagram.com/reel/DerxwTyzVKQ/?hvrq=Z255azU2cHplc2d2"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-link-btn"
+              >
+                Open on Instagram ↗
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="embed-note reveal">
+          Tip: If Instagram blocks previews on your device or browser, just tap <strong>“Open on Instagram ↗”</strong> on any card.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: PHOTO WALL / SCRAPBOOK
+         ========================================================= -->
+    <section class="scrapbook section" id="scrapbook">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Digital Scrapbook</span>
+          <h2 class="section-title">A tiny collection of moments</h2>
+          <p class="section-desc">Pinned onto a digital table, complete with tape and questionable handwriting.</p>
+        </div>
+
+        <div class="scrapbook-wall">
+          <figure class="polaroid p-rot-1 reveal">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="polaroid-frame tone-1">
+              <span class="polaroid-sticker">✦</span>
+              <span class="polaroid-label">Memory 01</span>
+            </div>
+            <figcaption>just vibes.</figcaption>
+          </figure>
+
+          <figure class="polaroid p-rot-2 reveal">
+            <span class="tape tape-lavender" aria-hidden="true"></span>
+            <div class="polaroid-frame tone-2">
+              <span class="polaroid-sticker">🌸</span>
+              <span class="polaroid-label">Memory 02</span>
+            </div>
+            <figcaption>pretty little moment.</figcaption>
+          </figure>
+
+          <figure class="polaroid p-rot-3 reveal">
+            <span class="tape tape-peach" aria-hidden="true"></span>
+            <div class="polaroid-frame tone-3">
+              <span class="polaroid-sticker">🎀</span>
+              <span class="polaroid-label">Memory 03</span>
+            </div>
+            <figcaption>main character energy.</figcaption>
+          </figure>
+
+          <figure class="polaroid p-rot-4 reveal">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="polaroid-frame tone-4">
+              <span class="polaroid-sticker">✧</span>
+              <span class="polaroid-label">Memory 04</span>
+            </div>
+            <figcaption>okay, this one is actually cute.</figcaption>
+          </figure>
+
+          <figure class="polaroid p-rot-5 reveal">
+            <span class="tape tape-lavender" aria-hidden="true"></span>
+            <div class="polaroid-frame tone-5">
+              <span class="polaroid-sticker">✨</span>
+              <span class="polaroid-label">Memory 05</span>
+            </div>
+            <figcaption>caught in a good moment ✨</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7: BIRTHDAY MESSAGE
+         ========================================================= -->
+    <section class="note section" id="note">
+      <div class="container">
+        <div class="letter-card glass-card reveal">
+          <div class="letter-header">
+            <span class="section-eyebrow">For Bhoomika</span>
+            <h2 class="section-title">One little birthday note…</h2>
+          </div>
+
+          <div class="letter-body">
+            <p>
+              It’s honestly funny how someone can live just a few steps away for years without really being part of your story, and then one random connection changes that.
+            </p>
+            <p>
+              We’ve only recently started talking, but the vibe has genuinely been really nice—easy conversations, good energy, and zero awkwardness.
+            </p>
+            <p>
+              So on your birthday, I just wanted to build you a tiny corner of the internet that says: I hope this year brings you good people, exciting opportunities, peaceful days, lots of reasons to smile, and everything you’re quietly working towards.
+            </p>
+            <p>
+              Keep being you, keep doing your thing, and have an absolutely beautiful birthday.
+            </p>
+            <p class="letter-signoff">Happy Birthday, Bhoomika. 🤍</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 8: BIRTHDAY COUNTDOWN / DATE
+         ========================================================= -->
+    <section class="countdown-section section" id="date">
+      <div class="container">
+        <div class="date-card glass-card reveal">
+          <p class="date-big">30 • 12</p>
+          <p class="date-sub">Your day.</p>
+          <div class="countdown-display" id="countdownDisplay" aria-live="polite">
+            <div class="cd-box">
+              <span class="cd-num" id="cdDays">00</span>
+              <span class="cd-label">Days</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cdHours">00</span>
+              <span class="cd-label">Hours</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cdMinutes">00</span>
+              <span class="cd-label">Mins</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cdSeconds">00</span>
+              <span class="cd-label">Secs</span>
+            </div>
+          </div>
+          <p class="countdown-status" id="countdownStatus"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 9: INTERACTIVE SURPRISE BUTTON
+         ========================================================= -->
+    <section class="surprise section" id="surprise">
+      <div class="container surprise-inner reveal">
+        <p class="section-eyebrow">Final Warning</p>
+        <button class="btn-danger-cute magnetic" id="surpriseBtn" type="button">
+          Do not click this 👀
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 10: FINAL MESSAGE
+         ========================================================= -->
+    <footer class="final section" id="final">
+      <div class="container final-inner reveal">
+        <h2 class="final-title">
+          Here’s to 30 December,<br />
+          and whatever comes next. ✨
+        </h2>
+        <p class="final-name">Happy Birthday, Bhoomika Jain 🤍</p>
+        <div class="footer-meta">
+          <p>Made with a little code, a lot of thought, and questionable amounts of CSS.</p>
+          <p class="signature">— Chetan</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Surprise Modal Overlay -->
+  <div class="surprise-modal" id="surpriseModal" role="dialog" aria-modal="true" aria-labelledby="surpriseModalTitle" hidden>
+    <div class="surprise-modal-backdrop" id="surpriseBackdrop"></div>
+    <div class="surprise-modal-card">
+      <button class="modal-close" id="closeSurpriseBtn" type="button" aria-label="Close surprise message">×</button>
+      <span class="modal-sparkle" aria-hidden="true">✨🎂✨</span>
+      <h3 id="surpriseModalTitle">Okay fine… you clicked it 😂</h3>
+      <p>Officially wishing you the happiest birthday, Bhoomika! 🎂🤍</p>
+      <button class="btn-primary magnetic" id="confettiAgainBtn" type="button">More confetti 🎉</button>
+    </div>
+  </div>
+
+  <!-- Optional Official Instagram Embed Script (Gracefully falls back if blocked) -->
+  <script async src="https://www.instagram.com/embed.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
