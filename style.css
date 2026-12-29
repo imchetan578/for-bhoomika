@@ -840,14 +840,14 @@ body.cursor-hover .cursor-ring {
 }
 
 /* =========================================================
-   SECTION 5: INSTAGRAM MOMENTS
+   SECTION 5: INSTAGRAM MOMENTS (OFFICIAL EMBEDS)
    ========================================================= */
 .moments-tabs {
   display: flex;
   justify-content: center;
   gap: 0.65rem;
   flex-wrap: wrap;
-  margin-bottom: 2.4rem;
+  margin-bottom: 2.5rem;
 }
 
 .tab-btn {
@@ -866,184 +866,132 @@ body.cursor-hover .cursor-ring {
   color: #fff;
 }
 
-.moments-grid {
+/* 3-column asymmetric masonry on desktop */
+.ig-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
   align-items: start;
 }
 
-.media-card {
+.ig-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  background: linear-gradient(155deg, rgba(255, 253, 251, 0.88), rgba(249, 240, 236, 0.72));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18px 42px rgba(58, 40, 48, 0.08);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
   overflow: hidden;
-  padding: 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  transition: transform 0.28s ease, box-shadow 0.28s ease, opacity 0.28s ease;
 }
 
-.media-card.hidden-card {
+.ig-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(201, 166, 107, 0.14);
+}
+
+.ig-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 24px 55px rgba(58, 40, 48, 0.13),
+    0 0 28px rgba(243, 198, 207, 0.28);
+}
+
+.ig-card.hidden-card {
   display: none;
 }
 
-.media-card:hover {
-  box-shadow: var(--shadow-hover);
-}
-
-.media-embed-slot {
-  position: relative;
+.ig-embed-wrap {
   width: 100%;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background: #f5ebe4;
+  background: #fffdfb;
+  display: flex;
+  justify-content: center;
 }
 
-.post-card .media-embed-slot {
-  min-height: 290px;
+/* Keep native Instagram embed proportions intact */
+.ig-embed-wrap .instagram-media {
+  margin: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  border: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+  background: #fffdfb !important;
 }
 
-.reel-card .media-embed-slot {
-  min-height: 390px;
-}
-
-.media-local-img,
-.media-local-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-  transition: transform 0.55s ease;
-}
-
-.media-card:hover .media-local-img {
-  transform: scale(1.04);
-}
-
-.media-fallback {
-  height: 100%;
-  min-height: inherit;
-  padding: 1.25rem;
+/* Styled Fallback (shown ONLY before load or if embed fails) */
+.ig-fallback-link {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-}
-
-.theme-blush { background: linear-gradient(145deg, #f9e0e5, #f5eee9); }
-.theme-lavender { background: linear-gradient(145deg, #eae4f7, #f9eff2); }
-.theme-peach { background: linear-gradient(145deg, #fbe7d9, #f7e9ef); }
-.theme-cream { background: linear-gradient(145deg, #f6efe7, #eae6f2); }
-.theme-reel-1 { background: linear-gradient(160deg, #f5d8df, #e2d9f3); }
-.theme-reel-2 { background: linear-gradient(160deg, #fae0cf, #ebd7e6); }
-
-.fallback-top {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-}
-
-.ig-badge {
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 0.28rem 0.65rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.75);
+  justify-content: center;
+  gap: 0.7rem;
+  text-align: center;
+  padding: 2.2rem 1.25rem;
+  min-height: 290px;
+  background: linear-gradient(145deg, rgba(249, 224, 229, 0.55), rgba(223, 214, 242, 0.45));
   color: var(--text-main);
-  font-weight: 600;
+  transition: background 0.25s ease;
 }
 
-.reel-badge {
-  background: rgba(42, 36, 40, 0.85);
-  color: #fff;
+.ig-reel .ig-fallback-link {
+  min-height: 440px;
 }
 
-.heart-pop {
-  font-size: 1.15rem;
-  color: var(--blush-deep);
-  transition: transform 0.25s ease;
+.ig-fallback-link:hover {
+  background: linear-gradient(145deg, rgba(249, 224, 229, 0.78), rgba(223, 214, 242, 0.68));
 }
 
-.media-card:hover .heart-pop {
-  transform: scale(1.3);
-}
-
-.fallback-center {
-  margin: auto 0;
-  text-align: center;
-}
-
-.fallback-icon {
-  font-size: 2rem;
-  display: inline-block;
-  margin-bottom: 0.45rem;
-}
-
-.play-circle {
-  width: 56px;
-  height: 56px;
+.ig-fallback-icon {
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.86);
-  display: inline-grid;
+  display: grid;
   place-items: center;
-  font-size: 1.1rem;
-  margin-bottom: 0.7rem;
-  padding-left: 3px;
-  box-shadow: 0 12px 26px rgba(42, 36, 40, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--blush-deep);
+  box-shadow: 0 10px 24px rgba(58, 40, 48, 0.08);
 }
 
-.fallback-title {
+.ig-fallback-text {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  margin-bottom: 0.2rem;
-}
-
-.fallback-sub {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.media-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0 0.25rem 0.2rem;
-}
-
-.media-meta h3 {
-  font-size: 0.96rem;
+  font-size: 1.15rem;
   font-weight: 600;
 }
 
-.media-meta p {
-  font-size: 0.78rem;
+.ig-fallback-url {
+  font-size: 0.76rem;
   color: var(--text-muted);
+  word-break: break-all;
 }
 
-.ig-link-btn {
-  white-space: nowrap;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  background: var(--text-main);
-  color: #fff;
-  transition: transform 0.2s ease, background 0.2s ease;
+/* Tablet: 2 columns */
+@media (max-width: 980px) {
+  .ig-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.ig-link-btn:hover {
-  transform: translateY(-2px);
-  background: var(--blush-deep);
-}
+/* Mobile: 1 column */
+@media (max-width: 680px) {
+  .ig-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
 
-.embed-note {
-  margin-top: 1.6rem;
-  text-align: center;
-  font-size: 0.84rem;
-  color: var(--text-muted);
+  .ig-card {
+    padding: 0.6rem;
+  }
 }
-
 /* =========================================================
    SECTION 6: SCRAPBOOK WALL
    ========================================================= */
