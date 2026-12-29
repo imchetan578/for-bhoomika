@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMagneticButtons();
   initTiltCards();
   initMomentTabs();
-  initLocalMediaSwap();
+initInstagramEmbeds();
   initCountdown();
   initSurpriseModal();
   initOptionalMelody();
@@ -253,11 +253,11 @@ function initTiltCards() {
 }
 
 /* =========================================================
-   6. INSTAGRAM MOMENTS FILTER & OPTIONAL LOCAL ASSETS
+   6. INSTAGRAM OFFICIAL EMBEDS + FILTER + SAFE FALLBACK
    ========================================================= */
 function initMomentTabs() {
   const tabs = document.querySelectorAll(".tab-btn");
-  const cards = document.querySelectorAll(".media-card");
+  const cards = document.querySelectorAll(".ig-card");
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -274,46 +274,45 @@ function initMomentTabs() {
         const show = filter === "all" || card.dataset.type === filter;
         card.classList.toggle("hidden-card", !show);
       });
+
+      // Re-process embeds when switching tabs
+      if (window.instgrm && window.instgrm.Embeds) {
+        window.instgrm.Embeds.process();
+      }
     });
   });
 }
 
-/**
- * Automatically replaces placeholder cards if you drop local files into /assets
- * (assets/post-1.jpg ... post-4.jpg, assets/reel-1.mp4, assets/reel-2.mp4).
- * Silently keeps the stylish fallback card if local files are not present.
- */
-function initLocalMediaSwap() {
-  document.querySelectorAll(".media-card[data-local-src]").forEach((card) => {
-    const src = card.dataset.localSrc;
-    const slot = card.querySelector(".media-embed-slot");
-    if (!src || !slot) return;
-
-    if (card.dataset.type === "post") {
-      const img = new Image();
-      img.className = "media-local-img";
-      img.loading = "lazy";
-      img.alt = card.querySelector("h3")?.textContent || "Bhoomika Instagram moment";
-      img.onload = () => {
-        slot.innerHTML = "";
-        slot.appendChild(img);
-      };
-      img.src = src;
-    } else if (card.dataset.type === "reel") {
-      const video = document.createElement("video");
-      video.className = "media-local-video";
-      video.src = src;
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = "metadata";
-      video.onloadedmetadata = () => {
-        slot.innerHTML = "";
-        slot.appendChild(video);
-      };
+function initInstagramEmbeds() {
+  const processEmbeds = () => {
+    if (window.instgrm && window.instgrm.Embeds) {
+      window.instgrm.Embeds.process();
     }
-  });
-}
+  };
 
+  // Load Instagram's official embed.js only once
+  const existingScript = document.querySelector('script[src="https://www.instagram.com/embed.js"]');
+  if (existingScript) {
+    processEmbeds();
+    existingScript.addEventListener("load", processEmbeds, { once: true });
+  } else {
+    const script = document.createElement("script");
+    script.src = "https://www.instagram.com/embed.js";
+    script.async = true;
+    script.onload = processEmbeds;
+    document.body.appendChild(script);
+  }
+
+  // Fallback check: if an embed fails or is blocked after 7 seconds, ensure the styled link card stays intact
+  setTimeout(() => {
+    document.querySelectorAll(".ig-card").forEach((card) => {
+      const hasRenderedIframe = card.querySelector("iframe.instagram-media-rendered, iframe.instagram-media");
+      if (!hasRenderedIframe) {
+        card.classList.add("ig-fallback-active");
+      }
+    });
+  }, 7000);
+}
 /* =========================================================
    7. SMART BIRTHDAY COUNTDOWN (30 DECEMBER)
    ========================================================= */
