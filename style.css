@@ -1358,3 +1358,17 @@ body.cursor-hover .cursor-ring {
     transform: none;
   }
 }
+
+.polaroid-frame {
+  overflow: hidden;
+  padding: 0;
+}
+
+.polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 4px;
+  display: block;
+}
