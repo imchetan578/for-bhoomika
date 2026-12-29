@@ -5,13 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Hey Bhoomika ✨ | A Little Surprise</title>
 
+  <!-- Google Fonts: Plus Jakarta Sans (clean modern UI) & Playfair Display (warm editorial accent) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
+    /* =========================================
+       1. DESIGN TOKENS & RESET
+       ========================================= */
     :root {
       --bg-deep: #090817;
+      --bg-mid: #100e26;
       --glass-bg: rgba(255, 255, 255, 0.055);
       --glass-bg-hover: rgba(255, 255, 255, 0.09);
       --glass-border: rgba(255, 255, 255, 0.14);
@@ -19,6 +24,7 @@
       --text-muted: rgba(226, 224, 255, 0.72);
       --accent-pink: #ff80b5;
       --accent-violet: #a78bfa;
+      --accent-amber: #fbbf24;
       --accent-cyan: #67e8f9;
       --radius-lg: 24px;
       --radius-md: 18px;
@@ -49,7 +55,9 @@
       line-height: 1.65;
     }
 
-    /* Animated Aurora Background */
+    /* =========================================
+       2. ANIMATED AURORA BACKGROUND & CANVAS
+       ========================================= */
     .aurora-layer {
       position: fixed;
       inset: 0;
@@ -105,11 +113,18 @@
     }
 
     @keyframes floatOrb {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(28px, -36px, 0) scale(1.08); }
-      100% { transform: translate3d(-24px, 28px, 0) scale(0.95); }
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(28px, -36px, 0) scale(1.08);
+      }
+      100% {
+        transform: translate3d(-24px, 28px, 0) scale(0.95);
+      }
     }
 
+    /* Full-screen canvas for twinkling stars + interactive confetti */
     #fx-canvas {
       position: fixed;
       inset: 0;
@@ -119,7 +134,9 @@
       pointer-events: none;
     }
 
-    /* Layout & Glassmorphism */
+    /* =========================================
+       3. LAYOUT & SHARED GLASSMORPHISM
+       ========================================= */
     .page-wrapper {
       position: relative;
       z-index: 2;
@@ -130,7 +147,7 @@
     }
 
     section {
-      padding: 52px 0;
+      padding: 56px 0;
     }
 
     .glass-card {
@@ -180,9 +197,10 @@
     .section-subtitle {
       font-size: 0.96rem;
       color: var(--text-muted);
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
+    /* Buttons */
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -205,6 +223,7 @@
     .btn-primary:hover {
       background-position: 100% 50%;
       transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(139, 92, 246, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
     }
 
     .btn-primary:active {
@@ -237,7 +256,9 @@
       transform: scale(0.96);
     }
 
-    /* Hero Section */
+    /* =========================================
+       4. HERO SECTION
+       ========================================= */
     .hero {
       min-height: 100svh;
       display: flex;
@@ -277,7 +298,9 @@
     }
 
     @keyframes shimmerText {
-      to { background-position: 220% center; }
+      to {
+        background-position: 220% center;
+      }
     }
 
     .sparkle-float {
@@ -314,7 +337,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       font-size: 0.72rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -328,21 +351,33 @@
     }
 
     @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    /* Interactive Letter Card */
+    /* =========================================
+       5. INTERACTIVE LETTER CARD
+       ========================================= */
     .letter-card {
       padding: 28px 24px;
+    }
+
+    .letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
     }
 
     .letter-meta {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
-      position: relative;
-      z-index: 1;
     }
 
     .letter-icon {
@@ -370,12 +405,7 @@
     .letter-preview {
       font-size: 0.96rem;
       color: var(--text-muted);
-      margin-bottom: 18px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .letter-actions {
+      margin-bottom: 20px;
       position: relative;
       z-index: 1;
     }
@@ -403,7 +433,7 @@
       margin-top: 16px;
       border-top: 1px dashed rgba(255, 255, 255, 0.18);
       font-size: 0.97rem;
-      color: rgba(248, 247, 255, 0.92);
+      color: rgba(248, 247, 255, 0.9);
     }
 
     .letter-content p {
@@ -411,14 +441,24 @@
     }
 
     .letter-sign {
-      margin-top: 16px;
+      margin-top: 18px;
       font-family: 'Playfair Display', serif;
       font-style: italic;
       font-size: 1.15rem;
       color: var(--accent-pink);
     }
 
-    /* Motion Cards */
+    .letter-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 6px;
+    }
+
+    /* =========================================
+       6. "A FEW LITTLE THINGS" MOTION CARDS
+       ========================================= */
     .cards-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -442,11 +482,20 @@
       position: relative;
       overflow: hidden;
       cursor: pointer;
+      opacity: 0;
+      transform: translateY(32px) scale(0.97);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                   opacity 0.65s ease,
                   border-color 0.3s ease,
                   background 0.3s ease,
                   box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .motion-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     .motion-card:hover,
@@ -465,6 +514,11 @@
       top: -40px;
       right: -40px;
       pointer-events: none;
+      transition: transform 0.4s ease;
+    }
+
+    .motion-card:hover .card-glow {
+      transform: scale(1.35);
     }
 
     .card-emoji {
@@ -496,12 +550,17 @@
       line-height: 1.55;
     }
 
-    /* Instagram Gallery */
+    /* =========================================
+       6B. INSTAGRAM "MOMENTS & REELS" GALLERY
+       ========================================= */
     .ig-helper {
       font-size: 0.82rem;
-      color: rgba(226, 224, 255, 0.58);
-      margin-top: -16px;
-      margin-bottom: 20px;
+      color: rgba(226, 224, 255, 0.56);
+      margin-top: -18px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .ig-tabs {
@@ -516,16 +575,24 @@
       border-radius: var(--radius-pill);
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--text-muted);
       font-family: inherit;
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ig-tab:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: #ffffff;
+      border-color: rgba(255, 128, 181, 0.4);
     }
 
     .ig-tab.active {
-      background: linear-gradient(135deg, rgba(236, 72, 153, 0.45), rgba(139, 92, 246, 0.45));
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.42), rgba(139, 92, 246, 0.42));
       border-color: rgba(255, 128, 181, 0.65);
       color: #ffffff;
       box-shadow: 0 8px 24px rgba(236, 72, 153, 0.25);
@@ -552,14 +619,27 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      opacity: 0;
+      transform: translateY(28px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.65s ease,
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .ig-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     .ig-card:hover {
       border-color: rgba(167, 139, 250, 0.55);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), 0 0 28px rgba(236, 72, 153, 0.16);
       transform: translateY(-4px);
     }
 
@@ -572,6 +652,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 2px 4px 0;
+      position: relative;
+      z-index: 2;
     }
 
     .ig-pill {
@@ -600,6 +682,7 @@
       font-weight: 600;
       color: var(--text-muted);
       text-decoration: none;
+      transition: color 0.2s ease;
     }
 
     .ig-direct-link:hover {
@@ -616,6 +699,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+      z-index: 2;
     }
 
     .ig-embed-frame blockquote.instagram-media {
@@ -626,6 +711,7 @@
       border: 0 !important;
       border-radius: 14px !important;
       box-shadow: none !important;
+      background: rgba(255, 255, 255, 0.03) !important;
     }
 
     .ig-fallback {
@@ -641,10 +727,16 @@
       width: 100%;
       min-height: 210px;
       background: radial-gradient(circle at 30% 20%, rgba(236, 72, 153, 0.14), rgba(99, 102, 241, 0.1) 55%, transparent 100%);
+      transition: background 0.25s ease;
+    }
+
+    .ig-fallback:hover {
+      background: radial-gradient(circle at 30% 20%, rgba(236, 72, 153, 0.24), rgba(99, 102, 241, 0.18) 55%, transparent 100%);
     }
 
     .ig-fallback-icon {
       font-size: 1.9rem;
+      line-height: 1;
     }
 
     .ig-fallback-btn {
@@ -658,12 +750,19 @@
       color: #ffffff;
       background: linear-gradient(135deg, rgba(236, 72, 153, 0.85), rgba(139, 92, 246, 0.85));
       border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
     }
 
-    /* Final Surprise Section */
+    /* =========================================
+       7. FINAL SURPRISE / GOOD VIBES SECTION
+       ========================================= */
     .final-section {
       text-align: center;
       padding: 40px 24px 36px;
+    }
+
+    .final-section .section-title {
+      margin-bottom: 12px;
     }
 
     .compliment-box {
@@ -680,17 +779,24 @@
       font-size: 0.96rem;
       font-weight: 500;
       color: #ffe4f0;
-      transition: all 0.35s ease;
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .compliment-box.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     .footer-note {
       text-align: center;
-      margin-top: 38px;
+      margin-top: 40px;
       font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.42);
+      color: rgba(255, 255, 255, 0.4);
     }
 
-    /* Toast */
+    /* Floating Toast Notification */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -699,7 +805,7 @@
       z-index: 50;
       padding: 12px 20px;
       border-radius: var(--radius-pill);
-      background: rgba(20, 16, 46, 0.94);
+      background: rgba(20, 16, 46, 0.92);
       border: 1px solid rgba(255, 128, 181, 0.45);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -717,19 +823,35 @@
       opacity: 1;
       transform: translate(-50%, 0);
     }
+
+    /* Scroll reveal utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body>
+  <!-- Animated Background Layer -->
   <div class="aurora-layer" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
 
+  <!-- Canvas for twinkling stars & confetti burst -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
   <main class="page-wrapper">
-    <!-- 1. HERO -->
+    <!-- =====================================
+         1. HERO SECTION
+         ===================================== -->
     <section class="hero" id="top">
       <div class="badge hero-eyebrow">
         <span>✨</span> Specially made for you
@@ -757,8 +879,10 @@
       </div>
     </section>
 
-    <!-- 2. NOTE -->
-    <section id="note-section">
+    <!-- =====================================
+         2. INTERACTIVE LETTER CARD
+         ===================================== -->
+    <section id="note-section" class="reveal">
       <div class="badge">💌 A Little Note</div>
       <h2 class="section-title">Just something I wanted to say</h2>
       <p class="section-subtitle">
@@ -766,15 +890,19 @@
       </p>
 
       <div class="glass-card letter-card">
-        <div class="letter-meta">
-          <div class="letter-icon">🌙</div>
-          <div>
-            <div class="letter-title">To: Bhoomika</div>
-            <div class="letter-sub">From a glad new friend</div>
+        <div class="letter-header">
+          <div class="letter-meta">
+            <div class="letter-icon">🌙</div>
+            <div>
+              <div class="letter-title">To: Bhoomika</div>
+              <div class="letter-sub">From a glad new friend</div>
+            </div>
           </div>
         </div>
 
-        <p class="letter-preview">Tap the button below to unfold a short note.</p>
+        <p class="letter-preview">
+          Tap the button below to unfold a short note.
+        </p>
 
         <div class="letter-actions">
           <button class="btn-ghost" id="toggle-letter-btn" type="button" aria-expanded="false">
@@ -804,16 +932,20 @@
       </div>
     </section>
 
-    <!-- 3. GOOD VIBES CARDS -->
+    <!-- =====================================
+         3. "A FEW LITTLE THINGS" MOTION CARDS
+         ===================================== -->
     <section id="things-section">
-      <div class="badge">🫧 Good Vibes Only</div>
-      <h2 class="section-title">A Few Little Things</h2>
-      <p class="section-subtitle">
-        Jo cheezein is nayi dosti ko kaafi special banati hain (tap any card!).
-      </p>
+      <div class="reveal">
+        <div class="badge">🫧 Good Vibes Only</div>
+        <h2 class="section-title">A Few Little Things</h2>
+        <p class="section-subtitle">
+          Jo cheezein is nayi dosti ko kaafi special banati hain (tap any card!).
+        </p>
+      </div>
 
       <div class="cards-grid">
-        <article class="motion-card">
+        <article class="motion-card" data-delay="0">
           <div class="card-glow"></div>
           <span class="card-emoji">☀️</span>
           <h3 class="card-heading">Good Energy</h3>
@@ -822,7 +954,7 @@
           </p>
         </article>
 
-        <article class="motion-card">
+        <article class="motion-card" data-delay="100">
           <div class="card-glow"></div>
           <span class="card-emoji">💬</span>
           <h3 class="card-heading">Easy Conversations</h3>
@@ -831,7 +963,7 @@
           </p>
         </article>
 
-        <article class="motion-card">
+        <article class="motion-card" data-delay="200">
           <div class="card-glow"></div>
           <span class="card-emoji">🎧</span>
           <h3 class="card-heading">Great Vibe</h3>
@@ -840,7 +972,7 @@
           </p>
         </article>
 
-        <article class="motion-card">
+        <article class="motion-card" data-delay="300">
           <div class="card-glow"></div>
           <span class="card-emoji">🚀</span>
           <h3 class="card-heading">More Memories Ahead</h3>
@@ -851,28 +983,47 @@
       </div>
     </section>
 
-    <!-- 4. INSTAGRAM MOMENTS & REELS -->
+    <!-- =====================================
+         3B. "MOMENTS & REELS" INSTAGRAM GALLERY
+         ===================================== -->
     <section id="gallery-section">
-      <div class="badge">📸 Moments &amp; Reels</div>
-      <h2 class="section-title">Moments &amp; Reels</h2>
-      <p class="section-subtitle">Some favorite captures &amp; reels from Instagram ✨</p>
-      <p class="ig-helper">ℹ️ Embed load hone mein time lage to card par tap karke directly Instagram par dekh sakte ho.</p>
+      <div class="reveal">
+        <div class="badge">📸 Moments &amp; Reels</div>
+        <h2 class="section-title">Moments &amp; Reels</h2>
+        <p class="section-subtitle">
+          Some favorite captures &amp; reels from Instagram ✨
+        </p>
+        <p class="ig-helper">
+          <span>ℹ️</span>
+          <span>If an embed takes a second to load, tap the card to view directly on Instagram.</span>
+        </p>
 
-      <div class="ig-tabs" role="tablist" aria-label="Filter Instagram gallery">
-        <button class="ig-tab active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
-        <button class="ig-tab" type="button" data-filter="post" role="tab" aria-selected="false">Posts (4)</button>
-        <button class="ig-tab" type="button" data-filter="reel" role="tab" aria-selected="false">Reels (2)</button>
+        <div class="ig-tabs" role="tablist" aria-label="Filter Instagram gallery">
+          <button class="ig-tab active" type="button" data-filter="all" role="tab" aria-selected="true">
+            All
+          </button>
+          <button class="ig-tab" type="button" data-filter="post" role="tab" aria-selected="false">
+            Posts (4)
+          </button>
+          <button class="ig-tab" type="button" data-filter="reel" role="tab" aria-selected="false">
+            Reels (2)
+          </button>
+        </div>
       </div>
 
-      <div class="ig-grid">
+      <div class="ig-grid" id="ig-grid">
         <!-- Post 1 -->
-        <article class="ig-card" data-type="post">
+        <article class="ig-card" data-type="post" data-delay="0">
           <div class="ig-card-top">
             <span class="ig-pill">📷 Post</span>
             <a class="ig-direct-link" href="https://www.instagram.com/p/DhfpBNpmCMk/" target="_blank" rel="noopener noreferrer">Open ↗</a>
           </div>
           <div class="ig-embed-frame">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhfpBNpmCMk/" data-instgrm-version="14">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/p/DhfpBNpmCMk/"
+              data-instgrm-version="14"
+            >
               <a class="ig-fallback" href="https://www.instagram.com/p/DhfpBNpmCMk/" target="_blank" rel="noopener noreferrer">
                 <span class="ig-fallback-icon">📸</span>
                 <span class="ig-fallback-btn">Open Post on Instagram ↗</span>
@@ -882,13 +1033,17 @@
         </article>
 
         <!-- Post 2 -->
-        <article class="ig-card" data-type="post">
+        <article class="ig-card" data-type="post" data-delay="80">
           <div class="ig-card-top">
             <span class="ig-pill">📷 Post</span>
             <a class="ig-direct-link" href="https://www.instagram.com/p/Dg4YwapEcC3/" target="_blank" rel="noopener noreferrer">Open ↗</a>
           </div>
           <div class="ig-embed-frame">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dg4YwapEcC3/" data-instgrm-version="14">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/p/Dg4YwapEcC3/"
+              data-instgrm-version="14"
+            >
               <a class="ig-fallback" href="https://www.instagram.com/p/Dg4YwapEcC3/" target="_blank" rel="noopener noreferrer">
                 <span class="ig-fallback-icon">✨</span>
                 <span class="ig-fallback-btn">Open Post on Instagram ↗</span>
@@ -898,13 +1053,17 @@
         </article>
 
         <!-- Post 3 -->
-        <article class="ig-card" data-type="post">
+        <article class="ig-card" data-type="post" data-delay="160">
           <div class="ig-card-top">
             <span class="ig-pill">📷 Post</span>
             <a class="ig-direct-link" href="https://www.instagram.com/p/DgEtyXfRbte/" target="_blank" rel="noopener noreferrer">Open ↗</a>
           </div>
           <div class="ig-embed-frame">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgEtyXfRbte/" data-instgrm-version="14">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/p/DgEtyXfRbte/"
+              data-instgrm-version="14"
+            >
               <a class="ig-fallback" href="https://www.instagram.com/p/DgEtyXfRbte/" target="_blank" rel="noopener noreferrer">
                 <span class="ig-fallback-icon">🌸</span>
                 <span class="ig-fallback-btn">Open Post on Instagram ↗</span>
@@ -914,13 +1073,17 @@
         </article>
 
         <!-- Post 4 -->
-        <article class="ig-card" data-type="post">
+        <article class="ig-card" data-type="post" data-delay="240">
           <div class="ig-card-top">
             <span class="ig-pill">📷 Post</span>
             <a class="ig-direct-link" href="https://www.instagram.com/p/Df4_gp4jAPq/" target="_blank" rel="noopener noreferrer">Open ↗</a>
           </div>
           <div class="ig-embed-frame">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df4_gp4jAPq/" data-instgrm-version="14">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/p/Df4_gp4jAPq/"
+              data-instgrm-version="14"
+            >
               <a class="ig-fallback" href="https://www.instagram.com/p/Df4_gp4jAPq/" target="_blank" rel="noopener noreferrer">
                 <span class="ig-fallback-icon">💫</span>
                 <span class="ig-fallback-btn">Open Post on Instagram ↗</span>
@@ -930,13 +1093,17 @@
         </article>
 
         <!-- Reel 1 -->
-        <article class="ig-card" data-type="reel">
+        <article class="ig-card" data-type="reel" data-delay="320">
           <div class="ig-card-top">
             <span class="ig-pill reel">🎬 Reel</span>
             <a class="ig-direct-link" href="https://www.instagram.com/reel/Df9CStGRXkI/" target="_blank" rel="noopener noreferrer">Watch ↗</a>
           </div>
           <div class="ig-embed-frame">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Df9CStGRXkI/" data-instgrm-version="14">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/reel/Df9CStGRXkI/"
+              data-instgrm-version="14"
+            >
               <a class="ig-fallback" href="https://www.instagram.com/reel/Df9CStGRXkI/" target="_blank" rel="noopener noreferrer">
                 <span class="ig-fallback-icon">🎬</span>
                 <span class="ig-fallback-btn">Watch Reel on Instagram ↗</span>
@@ -946,13 +1113,17 @@
         </article>
 
         <!-- Reel 2 -->
-        <article class="ig-card" data-type="reel">
+        <article class="ig-card" data-type="reel" data-delay="400">
           <div class="ig-card-top">
             <span class="ig-pill reel">🎬 Reel</span>
             <a class="ig-direct-link" href="https://www.instagram.com/reel/DerxwTyzVKQ/" target="_blank" rel="noopener noreferrer">Watch ↗</a>
           </div>
           <div class="ig-embed-frame">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DerxwTyzVKQ/" data-instgrm-version="14">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/reel/DerxwTyzVKQ/"
+              data-instgrm-version="14"
+            >
               <a class="ig-fallback" href="https://www.instagram.com/reel/DerxwTyzVKQ/" target="_blank" rel="noopener noreferrer">
                 <span class="ig-fallback-icon">🎞️</span>
                 <span class="ig-fallback-btn">Watch Reel on Instagram ↗</span>
@@ -963,8 +1134,10 @@
       </div>
     </section>
 
-    <!-- 5. FINAL SURPRISE -->
-    <section id="final-section">
+    <!-- =====================================
+         4. FINAL INTERACTIVE SURPRISE SECTION
+         ===================================== -->
+    <section id="final-section" class="reveal">
       <div class="glass-card final-section">
         <div class="badge">🎉 One Last Thing</div>
         <h2 class="section-title">Here's to many more laughs, chats &amp; good times!</h2>
@@ -986,15 +1159,19 @@
     </section>
   </main>
 
+  <!-- Subtle Floating Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       'use strict';
 
-      /* 1. Canvas Stars & Confetti */
+      /* =========================================
+         1. CANVAS: TWINKLING STARS & CONFETTI FX
+         ========================================= */
       const canvas = document.getElementById('fx-canvas');
       const ctx = canvas.getContext('2d');
+
       let width = 0;
       let height = 0;
       let stars = [];
@@ -1008,7 +1185,10 @@
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initStars();
+      }
 
+      function initStars() {
         const count = Math.min(70, Math.floor((width * height) / 14000));
         stars = [];
         for (let i = 0; i < count; i++) {
@@ -1026,7 +1206,7 @@
       function spawnConfettiBurst(originX, originY, amount) {
         const x = typeof originX === 'number' ? originX : width / 2;
         const y = typeof originY === 'number' ? originY : height * 0.45;
-        const total = amount || 50;
+        const total = amount || 55;
 
         for (let i = 0; i < total; i++) {
           const angle = Math.random() * Math.PI * 2;
@@ -1067,6 +1247,7 @@
         tick += 1;
         ctx.clearRect(0, 0, width, height);
 
+        // Draw twinkling stars
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
           const twinkle = Math.sin(tick * s.speed + s.phase) * 0.35 + 0.65;
@@ -1077,6 +1258,7 @@
           ctx.fill();
         }
 
+        // Draw & update confetti particles
         for (let i = confetti.length - 1; i >= 0; i--) {
           const p = confetti[i];
           p.vx *= p.drag;
@@ -1108,6 +1290,7 @@
             ctx.fillStyle = p.color;
             ctx.fillRect(-p.size / 2, -p.size * 0.3, p.size, p.size * 0.6);
           }
+
           ctx.restore();
         }
 
@@ -1115,62 +1298,26 @@
         requestAnimationFrame(animate);
       }
 
-      resizeCanvas();
-      animate();
       window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', function () {
+        resizeCanvas();
+        animate();
+      });
 
-      /* 2. Hero Button */
+      /* =========================================
+         2. HERO "OPEN SURPRISE" CTA
+         ========================================= */
       const openSurpriseBtn = document.getElementById('open-surprise-btn');
       const noteSection = document.getElementById('note-section');
 
       openSurpriseBtn.addEventListener('click', function () {
-        const rect = openSurpriseBtn.getBoundingClientRect();
-        spawnConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
-        noteSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelectorAll('.reveal, .motion-card, .ig-card').forEach(function (el) {
+        revealObserver.observe(el);
       });
 
-      /* 3. Interactive Letter Toggle */
-      const toggleLetterBtn = document.getElementById('toggle-letter-btn');
-      const toggleLetterText = document.getElementById('toggle-letter-text');
-      const toggleLetterIcon = document.getElementById('toggle-letter-icon');
-      const letterBody = document.getElementById('letter-body');
-
-      toggleLetterBtn.addEventListener('click', function () {
-        const isOpen = letterBody.classList.toggle('open');
-        toggleLetterBtn.setAttribute('aria-expanded', String(isOpen));
-        toggleLetterText.textContent = isOpen ? 'Hide Note' : 'Read Note';
-        toggleLetterIcon.textContent = isOpen ? '✨' : '💌';
-
-        if (isOpen) {
-          const rect = toggleLetterBtn.getBoundingClientRect();
-          spawnConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
-        }
-      });
-
-      /* 4. Motion Cards Tap & Hover */
-      document.querySelectorAll('.motion-card').forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform =
-            'perspective(700px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg) translateY(-4px)';
-        });
-
-        card.addEventListener('mouseleave', function () {
-          card.style.transform = '';
-        });
-
-        card.addEventListener('click', function (e) {
-          card.classList.add('active-tilt');
-          spawnConfettiBurst(e.clientX || width / 2, e.clientY || height / 2, 18);
-          setTimeout(function () {
-            card.classList.remove('active-tilt');
-          }, 350);
-        });
-      });
-
-      /* 5. Instagram Filter Tabs */
+      /* =========================================
+         5B. INSTAGRAM GALLERY FILTER TABS
+         ========================================= */
       const igTabs = document.querySelectorAll('.ig-tab');
       const igCards = document.querySelectorAll('.ig-card');
 
@@ -1179,7 +1326,9 @@
           if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === 'function') {
             window.instgrm.Embeds.process();
           }
-        } catch (err) {}
+        } catch (err) {
+          // Safely ignore if embed script is blocked or offline
+        }
       }
 
       igTabs.forEach(function (tab) {
@@ -1197,6 +1346,7 @@
             const type = card.getAttribute('data-type');
             if (filter === 'all' || type === filter) {
               card.classList.remove('hidden');
+              card.classList.add('visible');
             } else {
               card.classList.add('hidden');
             }
@@ -1207,10 +1357,37 @@
       });
 
       window.addEventListener('load', function () {
-        setTimeout(refreshInstagramEmbeds, 500);
+        setTimeout(refreshInstagramEmbeds, 450);
       });
 
-      /* 6. Good Vibes Button & Toast */
+      /* =========================================
+         5. MOTION CARD SUBTLE TILT & TAP GLOW
+         ========================================= */
+      document.querySelectorAll('.motion-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform =
+            'perspective(700px) rotateY(' + x * 8 + 'deg) rotateX(' + -y * 8 + 'deg) translateY(-4px)';
+        });
+
+        card.addEventListener('mouseleave', function () {
+          card.style.transform = '';
+        });
+
+        card.addEventListener('click', function (e) {
+          card.classList.add('active-tilt');
+          spawnConfettiBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 18);
+          setTimeout(function () {
+            card.classList.remove('active-tilt');
+          }, 350);
+        });
+      });
+
+      /* =========================================
+         6. GOOD VIBES BUTTON & COMPLIMENT TOAST
+         ========================================= */
       const vibesBtn = document.getElementById('vibes-btn');
       const complimentBox = document.getElementById('compliment-box');
       const toast = document.getElementById('toast');
@@ -1237,19 +1414,30 @@
 
       vibesBtn.addEventListener('click', function () {
         const rect = vibesBtn.getBoundingClientRect();
-        spawnConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 65);
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+
+        // Multi-point celebratory burst
+        spawnConfettiBurst(originX, originY, 65);
         setTimeout(function () {
-          spawnConfettiBurst(width * 0.25, height * 0.35, 30);
-          spawnConfettiBurst(width * 0.75, height * 0.35, 30);
+          spawnConfettiBurst(width * 0.25, height * 0.35, 32);
+          spawnConfettiBurst(width * 0.75, height * 0.35, 32);
         }, 160);
 
         const message = compliments[complimentIndex];
         complimentIndex = (complimentIndex + 1) % compliments.length;
-        complimentBox.textContent = message;
+
+        complimentBox.classList.remove('show');
+        setTimeout(function () {
+          complimentBox.textContent = message;
+          complimentBox.classList.add('show');
+        }, 100);
+
         showToast(message);
       });
     })();
   </script>
+  <!-- Official Instagram Embed Script -->
   <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
